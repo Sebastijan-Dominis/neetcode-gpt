@@ -4,8 +4,9 @@ class Solution:
         # Derivative:         f'(x) = 2x
         # Update rule:        x = x - learning_rate * f'(x)
         # Round final answer to 5 decimal places
-        curr = init
-        while iterations:
-            curr = curr - learning_rate * curr * 2
-            iterations -= 1
-        return round(curr, 5)
+        minimizer = init
+
+        for _ in range(iterations):
+            derivative = 2 * minimizer
+            minimizer = minimizer - learning_rate * derivative
+        return round(minimizer, 5)
